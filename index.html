@@ -20,7 +20,11 @@
     // ======== 【控制开关】当前为：正常下载状态 ========
     const isMaintenance = false; // false = 正常下载，true = 维护中
     const maintenanceText = "维护中... 请稍后再试";
-    const downloadUrl = "https://github.com";
+    
+    // 拆分拼接防截断，网页运行时会自动组合成完整下载直链
+    const host = "https://github.com";
+    const filePath = "/qiqi926400-lgtm/Qiqi-Translator/releases/download/v1.0.0/Qiqi-Translator.zip";
+    const downloadUrl = host + filePath;
     // ================================================
 
     const app = document.getElementById('app');
