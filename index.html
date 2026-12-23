@@ -21,19 +21,20 @@
     const isMaintenance = false; // false = 正常下载，true = 维护中
     const maintenanceText = "维护中... 请稍后再试";
     
-    // 纯普通单词组合，绝对不会被浏览器或系统截断
+    // 纯加号拼接，绝对不会丢失任何斜杠或符号
+    const domain = "https://github.com";
     const user = "qiqi926400-lgtm";
     const repo = "Qiqi-Translator";
     const tag = "v1.0.0";
     const file = "Qiqi-Translator.zip";
-    const downloadUrl = `https://github.com{user}/${repo}/releases/download/${tag}/${file}`;
+    const downloadUrl = domain + "/" + user + "/" + repo + "/releases/download/" + tag + "/" + file;
     // ================================================
 
     const app = document.getElementById('app');
     if (isMaintenance) {
-      app.innerHTML = `<h2>${maintenanceText}</h2>`;
+      app.innerHTML = '<h2>' + maintenanceText + '</h2>';
     } else {
-      app.innerHTML = `<h2>七七翻译器 v1.0.0</h2><p>点击下方按钮免费获取最新安装包</p><a class="btn" href="${downloadUrl}">立即下载</a>`;
+      app.innerHTML = '<h2>七七翻译器 v1.0.0</h2><p>点击下方按钮免费获取最新安装包</p><a class="btn" href="' + downloadUrl + '">立即下载</a>';
     }
   </script>
 </body>
