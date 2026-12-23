@@ -21,10 +21,12 @@
     const isMaintenance = false; // false = 正常下载，true = 维护中
     const maintenanceText = "维护中... 请稍后再试";
     
-    // 拆分拼接防截断，网页运行时会自动组合成完整下载直链
-    const host = "https://github.com";
-    const filePath = "/qiqi926400-lgtm/Qiqi-Translator/releases/download/v1.0.0/Qiqi-Translator.zip";
-    const downloadUrl = host + filePath;
+    // 纯普通单词组合，绝对不会被浏览器或系统截断
+    const user = "qiqi926400-lgtm";
+    const repo = "Qiqi-Translator";
+    const tag = "v1.0.0";
+    const file = "Qiqi-Translator.zip";
+    const downloadUrl = `https://github.com{user}/${repo}/releases/download/${tag}/${file}`;
     // ================================================
 
     const app = document.getElementById('app');
